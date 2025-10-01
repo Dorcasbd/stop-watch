@@ -1,0 +1,196 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'sans-serif';
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: #fff;
+  transition: background 0.5s, color 0.5s;
+  overflow: hidden;
+}
+
+.background-text {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  text-transform: uppercase;
+}
+
+.container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.timer {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  letter-spacing: 2px;
+  font-family: "Courier New", monospace;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.buttons button {
+  background: #fff;
+  color: #2a5298;
+  border: none;
+  padding: 0.8rem;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.buttons button:hover {
+  background: #2a5298;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: #2a5298;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease-in-out;
+  z-index: 2;
+}
+
+.theme-toggle:hover {
+  background: #2a5298;
+  color: #fff;
+}
+
+body.dark {
+  background: linear-gradient(135deg, #121212, #1e1e1e);
+  color: #f1f1f1;
+}
+
+body.dark .container {
+  background: rgba(0,0,0,0.6);
+}
+
+body.dark .buttons button,
+body.dark .theme-toggle {
+  background: #333;
+  color: #f1f1f1;
+}
+
+body.dark .buttons button:hover,
+body.dark .theme-toggle:hover {
+  background: #555;
+  color: #fff;
+}
+
+body.dark .background-text {
+  color: rgba(255, 255, 255, 0.08);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .container {
+    width: 40%;
+    padding: 2rem;
+  }
+
+  .timer {
+    font-size: 2.5rem;
+  }
+
+  .buttons button {
+    padding: 0.8rem;
+    font-size: 1.2rem;
+  }
+
+  .background-text {
+    font-size: 7rem;
+  }
+}
+@media (max-width: 768px) {
+  .container {
+    width: 80%;
+    padding: 1.5rem;
+  }
+
+  .timer {
+    font-size: 2rem;
+  }
+
+  .buttons button {
+    padding: 0.7rem;
+    font-size: 1rem;
+  }
+
+  .background-text {
+    font-size: 6rem;
+  }
+}
+@media (max-width: 600px) {
+  .timer {
+    font-size: 2rem;
+  }
+
+  .buttons {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .buttons button {
+    padding: 0.6rem;
+    font-size: 1rem;
+  }
+
+  .background-text {
+    font-size: 2.5rem;
+  }
+}
+
